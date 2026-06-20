@@ -19,6 +19,8 @@ Aquí se desglosan los módulos de diseño, requerimientos y construcción del s
     Consolida las directrices de interfaz SaaS clara/corporativa, elementos futuristas, tokens CSS y prompts específicos para generadores de prototipos IA.
 5.  **[05. Flujos de Interacción del Usuario](file:///d:/Antigravity/Devix/Documentacion/05_User_Flows.md):**
     Detalla los diagramas de secuencia y flujos paso a paso Mermaid del Cliente Final y del Equipo de Soporte.
+6.  **[06. Arquitectura de Componentes y Reutilización](file:///d:/Antigravity/Devix/Documentacion/06_Component_Architecture.md):**
+    Guía técnica activa que especifica la API de los componentes atómicos y la estrategia de desacoplamiento para exportar módulos a futuros proyectos SaaS.
 
 ---
 
