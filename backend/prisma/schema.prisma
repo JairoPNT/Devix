@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Ticket {
+  id          String     @id @default(uuid())
+  title       String
+  description String
+  vertical    String     // SOFTWARE, MARKETING, TI_SUPPORT
+  severity    String     // URGENT, MEDIUM, LOW
+  status      String     @default("OPEN") // OPEN, IN_PROGRESS, TESTING, RESOLVED
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  assignedTo  String?    // Nombre del técnico asignado
+  creatorName String     // Nombre del cliente creador
+  auditLogs   AuditLog[]
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  ticketId     String
+  ticket       Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  event        String   // TICKET_CREATED, STATUS_CHANGED, COMMENT_ADDED
+  description  String
+  operatorName String   // Quién realizó la acción (Cliente o Técnico)
+  createdAt    DateTime @default(now())
+}

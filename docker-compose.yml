@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: devix_database
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: devix_secure_pass_2026
+      POSTGRES_DB: devix_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - devix_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: devix_backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:devix_secure_pass_2026@database:5432/devix_db?schema=public
+      PORT: 3000
+    depends_on:
+      - database
+    networks:
+      - devix_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: devix_frontend
+    restart: always
+    ports:
+      - "80:80"
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    depends_on:
+      - backend
+    networks:
+      - devix_network
+
+volumes:
+  postgres_data:
+
+networks:
+  devix_network:
+    driver: bridge
