@@ -12,8 +12,8 @@ export const BentoCard: React.FC<BentoCardProps> = ({
   glowColor = 'none' 
 }) => {
   const glowClasses = {
-    cyan: 'hover:border-neon-cyan/50 hover:shadow-neon-glow',
-    magenta: 'hover:border-neon-magenta/50 hover:shadow-neon-glow-magenta',
+    cyan: 'hover:border-neon-cyan/50 hover:shadow-neon-glow glow-card-cyan',
+    magenta: 'hover:border-neon-magenta/50 hover:shadow-neon-glow-magenta glow-card-magenta',
     none: 'hover:border-slate-300'
   };
 

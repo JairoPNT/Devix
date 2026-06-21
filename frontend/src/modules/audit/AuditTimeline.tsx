@@ -1,13 +1,14 @@
 import React from 'react';
-import { AuditLog } from '../../hooks/useTickets';
+import { type AuditLog, type Ticket } from '../../hooks/useTickets';
 import { Check, ClipboardList, RefreshCw, Clock } from 'lucide-react';
 
 interface AuditTimelineProps {
   logs: AuditLog[];
   ticketId: string | null;
+  ticket?: Ticket;
 }
 
-export const AuditTimeline: React.FC<AuditTimelineProps> = ({ logs, ticketId }) => {
+export const AuditTimeline: React.FC<AuditTimelineProps> = ({ logs, ticketId, ticket }) => {
   // Filtrar logs si hay un ticket seleccionado
   const filteredLogs = ticketId 
     ? logs.filter(l => l.ticketId === ticketId) 
@@ -47,6 +48,39 @@ export const AuditTimeline: React.FC<AuditTimelineProps> = ({ logs, ticketId }) 
           Append-Only Log
         </span>
       </div>
+
+      {ticket && (
+        <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl space-y-2">
+          <div className="flex items-center justify-between text-xs border-b border-slate-200/80 pb-1.5">
+            <span className="font-bold text-slate-700">Detalles de la Solicitud</span>
+            <span className="text-[9px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-bold uppercase tracking-wide">
+              {ticket.vertical}
+            </span>
+          </div>
+          <div>
+            <h4 className="font-bold text-slate-800 text-sm leading-snug">{ticket.title}</h4>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed whitespace-pre-line">
+              {(() => {
+                const parts = ticket.description.split('[IMAGEN_ADJUNTA]\n');
+                return parts[0]?.trim() || '';
+              })()}
+            </p>
+            {(() => {
+              const parts = ticket.description.split('[IMAGEN_ADJUNTA]\n');
+              const base64 = parts[1]?.trim();
+              if (base64) {
+                return (
+                  <div className="mt-3 border border-slate-200/60 rounded-xl overflow-hidden bg-slate-950/5 max-w-xs group cursor-zoom-in">
+                    <span className="block text-[8px] bg-slate-100 text-slate-400 font-bold px-2 py-0.5 border-b uppercase">Captura Adjunta</span>
+                    <img src={base64} alt="Evidencia" className="w-full max-h-40 object-contain hover:scale-110 transition-transform duration-300" />
+                  </div>
+                );
+              }
+              return null;
+            })()}
+          </div>
+        </div>
+      )}
 
       {filteredLogs.length === 0 ? (
         <div className="text-center py-10 text-slate-400 text-sm">

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Ticket } from '../../hooks/useTickets';
-import { AlertCircle, Clock, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { type Ticket } from '../../hooks/useTickets';
+import { AlertCircle, Clock, CheckCircle, Shield } from 'lucide-react';
 import { GlassButton } from '../../components/ui/GlassButton';
 
 interface TicketSelectorProps {
@@ -22,19 +22,19 @@ export const TicketSelector: React.FC<TicketSelectorProps> = ({
     switch (status) {
       case 'OPEN': return <AlertCircle className="w-4 h-4 text-amber-500" />;
       case 'IN_PROGRESS': return <Clock className="w-4 h-4 text-neon-cyan animate-pulse" />;
-      case 'TESTING': return <ShieldAlert className="w-4 h-4 text-indigo-500" />;
-      case 'RESOLVED': return <CheckCircle2 className="w-4 h-4 text-emerald-500" />;
+      case 'TESTING': return <Shield className="w-4 h-4 text-indigo-500" />;
+      case 'RESOLVED': return <CheckCircle className="w-4 h-4 text-emerald-500" />;
     }
   };
 
   const getSeverityBadge = (severity: Ticket['severity']) => {
     const classes = {
-      URGENT: 'bg-red-50 text-neon-magenta border-neon-magenta/25',
-      MEDIUM: 'bg-amber-50 text-amber-600 border-amber-200',
-      LOW: 'bg-slate-50 text-slate-500 border-slate-200'
+      URGENT: 'bg-[#FF007A]/10 text-[#FF007A] border-[#FF007A]/35 shadow-[0_0_8px_rgba(255,0,122,0.15)]',
+      MEDIUM: 'bg-amber-500/10 text-amber-500 border-amber-500/35 shadow-[0_0_8px_rgba(245,158,11,0.15)]',
+      LOW: 'bg-[#00F0FF]/10 text-[#007A87] border-[#00F0FF]/35'
     };
     return (
-      <span className={`text-[10px] px-2 py-0.5 font-bold uppercase tracking-wider border rounded-md ${classes[severity]}`}>
+      <span className={`text-[9px] px-2.5 py-0.5 font-bold uppercase tracking-wider border rounded-full backdrop-blur-sm ${classes[severity]}`}>
         {severity}
       </span>
     );
